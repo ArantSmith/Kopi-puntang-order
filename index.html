@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Order Kopi Puntang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        color: #6B4423;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #FF6B35;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .promo-info {
+        background: #FFF3E0;
+        border-left: 4px solid #FF6B35;
+        padding: 15px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+    }
+
+    .promo-info h3 {
+        color: #FF6B35;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .promo-info ul {
+        margin-left: 20px;
+        color: #666;
+    }
+
+    .promo-info li {
+        margin-bottom: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        color: #3E2723;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .required {
+        color: #FF6B35;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #E0E0E0;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: all 0.3s;
+        font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #FF6B35;
+        box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .radio-group {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .radio-option {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .radio-option input[type="radio"] {
+        display: none;
+    }
+
+    .radio-label {
+        display: block;
+        padding: 15px;
+        border: 2px solid #E0E0E0;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s;
+        background: white;
+    }
+
+    .radio-option input[type="radio"]:checked + .radio-label {
+        border-color: #FF6B35;
+        background: #FFF3E0;
+        color: #FF6B35;
+        font-weight: bold;
+    }
+
+    .radio-label:hover {
+        border-color: #FF6B35;
+    }
+
+    .coffee-type {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .coffee-desc {
+        font-size: 11px;
+        color: #666;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: #FF6B35;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+        background: #E55A2B;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .output-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: #F5F5F5;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .output-section.show {
+        display: block;
+    }
+
+    .output-section h3 {
+        color: #3E2723;
+        margin-bottom: 15px;
+    }
+
+    .output-text {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        font-family: monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        border: 1px solid #E0E0E0;
+    }
+
+    .copy-btn {
+        margin-top: 10px;
+        padding: 10px 20px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .copy-btn:hover {
+        background: #45a049;
+    }
+
+    .note {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+        font-style: italic;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☕ Form Order Kopi Puntang</h1>
+            <span class="badge">GRATIS 100GR</span>
+        </div>
+
+```
+    <div class="promo-info">
+        <h3>🎁 Promo Sample Gratis:</h3>
+        <ul>
+            <li>✅ Sample 100gr GRATIS</li>
+            <li>✅ Kopi premium dari cafe</li>
+            <li>⚠️ Ongkir ditanggung pembeli (J&T)</li>
+        </ul>
+    </div>
+
+    <form id="orderForm">
+        <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+        </div>
+
+        <div class="form-group">
+            <label for="nohp">No. WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="nohp" required placeholder="08xxxxxxxxxx">
+            <div class="note">Format: 08xxxxxxxxxx (tanpa +62)</div>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Jenis Kopi <span class="required">*</span></label>
+            
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: #6B4423; margin-bottom: 12px; font-size: 15px;">☕ Filter Roast</h4>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="filter_fullwashed" name="jenis_kopi" value="Filter Roast - Full Washed" required>
+                        <label for="filter_fullwashed" class="radio-label">
+                            <span class="coffee-type">Full Washed</span>
+                            <span class="coffee-desc">Clean, bright acidity</span>
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="filter_natural" name="jenis_kopi" value="Filter Roast - Natural">
+                        <label for="filter_natural" class="radio-label">
+                            <span class="coffee-type">Natural</span>
+                            <span class="coffee-desc">Fruity, sweet body</span>
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="filter_honey" name="jenis_kopi" value="Filter Roast - Honey">
+                        <label for="filter_honey" class="radio-label">
+                            <span class="coffee-type">Honey</span>
+                            <span class="coffee-desc">Balanced, sweet</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="color: #6B4423; margin-bottom: 12px; font-size: 15px;">☕ Espresso Roast</h4>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="espresso_fullwashed" name="jenis_kopi" value="Espresso Roast - Full Washed">
+                        <label for="espresso_fullwashed" class="radio-label">
+                            <span class="coffee-type">Full Washed</span>
+                            <span class="coffee-desc">Bold, chocolatey</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="alamat">Alamat Lengkap <span class="required">*</span></label>
+            <textarea id="alamat" required placeholder="Jl. ... No. ..., RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi, Kode Pos"></textarea>
+            <div class="note">Tulis selengkap mungkin untuk memudahkan pengiriman</div>
+        </div>
+
+        <div class="form-group">
+            <label for="catatan">Catatan (Opsional)</label>
+            <textarea id="catatan" placeholder="Ada permintaan khusus? Tulis di sini..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Generate Pesan Order</button>
+    </form>
+
+    <div class="output-section" id="outputSection">
+        <h3>📋 Pesan untuk Customer:</h3>
+        <div class="output-text" id="outputText"></div>
+        <button class="copy-btn" onclick="copyToClipboard()">📋 Copy Pesan</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nama = document.getElementById('nama').value;
+        const nohp = document.getElementById('nohp').value;
+        const jenisKopi = document.querySelector('input[name="jenis_kopi"]:checked').value;
+        const alamat = document.getElementById('alamat').value;
+        const catatan = document.getElementById('catatan').value;
+
+        const message = `✅ *PESANAN KOPI PUNTANG DITERIMA*
+```
+
+Halo ${nama}! 👋
+
+Terima kasih udah order sample kopi puntang gratis dari kita!
+
+📦 *DETAIL PESANAN:*
+━━━━━━━━━━━━━━━━
+👤 Nama: ${nama}
+📱 No. HP: ${nohp}
+☕ Jenis Kopi: ${jenisKopi}
+📍 Alamat:
+${alamat}
+🚚 Ekspedisi: J&T Express${catatan ? `\n📝 Catatan: ${catatan}` : ‘’}
+
+━━━━━━━━━━━━━━━━
+
+⚠️ *INFO PENTING:*
+• Sample 100gr = GRATIS ✅
+• Ongkir = DITANGGUNG PEMBELI
+• Estimasi packing: 1-2 hari kerja
+• Nanti gue info rincian ongkir ya!
+
+🔄 *NEXT STEP:*
+
+1. Gue cek ongkir dulu ke alamat lo
+1. Gue kabarin total ongkirnya
+1. Lo transfer ongkir
+1. Gue langsung packing & kirim!
+
+Ditunggu ya! Ada pertanyaan langsung chat aja 😊
+
+Terima kasih! ☕`;
+
+```
+        document.getElementById('outputText').textContent = message;
+        document.getElementById('outputSection').classList.add('show');
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function copyToClipboard() {
+        const text = document.getElementById('outputText').textContent;
+        navigator.clipboard.writeText(text).then(function() {
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Berhasil Di-copy!';
+            btn.style.background = '#4CAF50';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '#4CAF50';
+            }, 2000);
+        });
+    }
+</script>
+```
+
+</body>
+</html>
